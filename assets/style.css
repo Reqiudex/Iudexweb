@@ -139,3 +139,15 @@ dialog .x{position:absolute;top:10px;right:10px;width:40px;height:40px;border-ra
 @media(min-width:700px){.wrap{padding-top:44px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.logo .inf,.logo .stem{stroke-dashoffset:0}.logo .leaf{transform:none}html{scroll-behavior:auto}}
 .sprite{position:absolute;width:0;height:0;overflow:hidden}
+
+/* Enlace a cerice360.com con el logo actual (fondo propio: se ve igual en tema claro u oscuro) */
+.cerice{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:10px 16px;min-height:60px;border-radius:16px;background:#fff;color:#0b4a22;text-decoration:none;border:2px solid #fff;box-shadow:0 10px 26px -12px rgba(255,255,255,.35);transition:transform .15s,border-color .2s,box-shadow .2s}
+.cerice:hover{transform:translateY(-2px);border-color:var(--r);box-shadow:0 12px 28px -10px rgba(226,11,13,.55)}
+.cerice:active{transform:scale(.98)}
+.cerice:focus-visible{outline:3px solid var(--o);outline-offset:3px}
+.cerice img{height:40px;width:auto;flex:none}
+.cerice span{display:flex;align-items:center;gap:7px;font-size:.92rem;font-weight:600;color:#0b4a22;text-align:right}
+.cerice b{color:#e20b0d}
+.cerice .ic{width:18px;height:18px;flex:none}
+@media (prefers-color-scheme:light){.cerice{border-color:#0b4a22;box-shadow:0 8px 22px -12px rgba(11,74,34,.5)}}
+@media (max-width:380px){.cerice{flex-direction:column;justify-content:center;gap:4px;padding:10px}.cerice span{text-align:center}}
