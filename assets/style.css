@@ -155,3 +155,6 @@ dialog .x{position:absolute;top:10px;right:10px;width:40px;height:40px;border-ra
 .cta-pide .cta-q{font-size:1.15rem;font-weight:800;color:var(--tx);margin:0 0 6px}
 .cta-pide .cta-txt{color:var(--mu);font-size:.92rem;line-height:1.5;max-width:36ch;margin:0 auto 16px}
 .cta-pide .btn{max-width:300px;margin:0 auto}
+.cta-pros{list-style:none;padding:0;display:grid;gap:8px;margin:0 auto 18px;max-width:320px;text-align:left}
+.cta-pros li{display:flex;align-items:center;gap:10px;font-size:.9rem;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03)}
+.cta-pros .ic{width:18px;height:18px;color:var(--o);flex:0 0 auto}
