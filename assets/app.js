@@ -43,15 +43,15 @@
   function pick(t, focus) {
     tabs.forEach(function (x) {
       var on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
-      var p = $(x.getAttribute('aria-controls')); if (p) p.classList.toggle('on', on);
+      var p = $(x.getAttribute('aria-controls')); if (p) { p.classList.toggle('on', on); p.hidden = !on; }
     });
     if (focus) t.focus();
   }
   tabs.forEach(function (t, i) {
     t.addEventListener('click', function () { pick(t); });
     t.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight') pick(tabs[(i + 1) % tabs.length], true);
-      else if (e.key === 'ArrowLeft') pick(tabs[(i - 1 + tabs.length) % tabs.length], true);
+      var n = e.key === 'ArrowRight' ? (i + 1) % tabs.length : e.key === 'ArrowLeft' ? (i - 1 + tabs.length) % tabs.length : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : -1;
+      if (n >= 0) { e.preventDefault(); pick(tabs[n], true); }
     });
   });
   if (tabs.length) pick(tabs[0]);
