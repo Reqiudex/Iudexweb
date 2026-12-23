@@ -50,8 +50,12 @@
   tabs.forEach(function (t, i) {
     t.addEventListener('click', function () { pick(t); });
     t.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight') pick(tabs[(i + 1) % tabs.length], true);
-      else if (e.key === 'ArrowLeft') pick(tabs[(i - 1 + tabs.length) % tabs.length], true);
+      var next = null;
+      if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = tabs.length - 1;
+      if (next !== null) { e.preventDefault(); pick(tabs[next], true); }
     });
   });
   if (tabs.length) pick(tabs[0]);
